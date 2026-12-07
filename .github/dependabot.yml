@@ -1,0 +1,34 @@
+version: 2
+
+updates:
+  - package-ecosystem: "pip"
+    directories:
+      - "/functions/source/generateAemSslCertificate"
+      - "/functions/source/syncEditPackerConfig"
+      - "/functions/source/syncEditStackConfig"
+      - "/functions/source/syncEditStackFacts"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      pip-production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      pip-development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      gitsubmodule:
+        update-types:
+          - "minor"
+          - "patch"
